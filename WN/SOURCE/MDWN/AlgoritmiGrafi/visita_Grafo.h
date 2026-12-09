@@ -24,7 +24,7 @@
 #include "Coda.h"
 #include "Pila.h"
 
-#include <ext/hash_set>
+#include <unordered_set>
 
 
 
@@ -48,9 +48,9 @@ void visitaDFSRicorsiva(const Grafo &G, vertice *v, Albero< vertice * > &T,
 
 void visitaFortementeConnesso(vertice *v, unsigned &contatore,
                               unsigned &numComponenti, Pila<vertice *> &P,
-                              __gnu_cxx::hash_set<vertice *, hash_v> &Set,
-                              __gnu_cxx::hash_map<vertice *, unsigned, hash_v> &numeroDFS,
-                              __gnu_cxx::hash_map<vertice *, unsigned, hash_v> &fuga,
+                              std::unordered_set<vertice *, hash_v> &Set,
+                              std::unordered_map<vertice *, unsigned, hash_v> &numeroDFS,
+                              std::unordered_map<vertice *, unsigned, hash_v> &fuga,
                               const GrafoOrientato &G);
 
 
@@ -145,8 +145,8 @@ bool fortementeConnesso(GrafoOrientato &G) {
 
     //strutture di supporto alla visita
     Pila<vertice *> P;
-    __gnu_cxx::hash_map<vertice *, unsigned, hash_v> numeroDFS, fuga;
-    __gnu_cxx::hash_set<vertice *, hash_v> Set;
+    std::unordered_map<vertice *, unsigned, hash_v> numeroDFS, fuga;
+    std::unordered_set<vertice *, hash_v> Set;
 
     /*vertice *v;
     for_each_vertice(v,G)
@@ -213,9 +213,9 @@ fortemente connesse del grafo G.
 */
 void visitaFortementeConnesso(vertice *v, unsigned &contatore,
                               unsigned &numComponenti, Pila<vertice *> &P,
-                              __gnu_cxx::hash_set<vertice *, hash_v> &Set,
-                              __gnu_cxx::hash_map<vertice *, unsigned, hash_v> &numeroDFS,
-                              __gnu_cxx::hash_map<vertice *, unsigned, hash_v> &fuga,
+                              std::unordered_set<vertice *, hash_v> &Set,
+                              std::unordered_map<vertice *, unsigned, hash_v> &numeroDFS,
+                              std::unordered_map<vertice *, unsigned, hash_v> &fuga,
                               const GrafoOrientato &G) {
     numeroDFS[v] = contatore;
     fuga[v] = contatore;

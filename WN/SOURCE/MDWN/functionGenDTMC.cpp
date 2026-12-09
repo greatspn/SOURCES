@@ -221,7 +221,6 @@ void buildDTMChI(std::ifstream &in, std::ifstream &inTE, map <std::string, map <
     std::string buffer;
 //buffer="T1S0";
     set < class State>::iterator iter1 = IntState.begin();
-    class State temp();
     while (iter1 != IntState.end()) {
 
         buffer = ((class State)(*iter1)).get_mark();

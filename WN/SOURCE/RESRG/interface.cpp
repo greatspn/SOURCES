@@ -1685,7 +1685,7 @@ _free_event_marking(MarkingStruct *tab,
 
 int
 _copy_cache_string(char **new_string) {
-    int i;
+    unsigned long i;
 
     (*new_string) = (char *)calloc(length, sizeof(char));
 
@@ -2258,7 +2258,7 @@ X_list *Create_X_C_all_exact(Q_list *&q, C_list *&c) {
                 }//end controllo se in un eventualita ha instanziato un arco in_i
                 instance_macro(Q_block->get_list_pmark());
                 if (Q_block->get_num_elem() == 0) {
-                    Q_list_el *tmpQ_block = Q_block->get_pointer(prv); //se no perdo il successivo Q_block punterebbe sbagliato
+                    // Q_list_el *tmpQ_block = Q_block->get_pointer(prv); //se no perdo il successivo Q_block punterebbe sbagliato
                     q->remove(Q_block);
                     //riabilittare se si cancella nel modo  giusto!!!
                     //Q_block=tmpQ_block;
@@ -2475,7 +2475,7 @@ X_list *Create_X_C_exact(Q_list *&q, C_list *&c) {
                 if (DTMC)
                     Compute_denom(Q_block);
                 if (Q_block->get_num_elem() == 0) {
-                    Q_list_el *tmpQ_block = Q_block->get_pointer(prv); //se no perdo il successivo Q_block punterebbe sbagliato
+                    // Q_list_el *tmpQ_block = Q_block->get_pointer(prv); //se no perdo il successivo Q_block punterebbe sbagliato
                     tmp_marking->set_q_part(NULL);
                     q->remove(Q_block);
                     //Q_block=tmpQ_block;
@@ -3169,7 +3169,7 @@ int print_sr_ctmc(Marking *s, char **st) {
 
     FILE *fd;
     int pos;
-    char  *mark = "sr.mark";
+    const char *mark = "sr.mark";
     fd = fopen(mark, "w+");
     if (!fd) {
         cerr << "Error opening output stream" << endl;
@@ -3292,7 +3292,6 @@ int print_sr_ctmc(Marking *s, char **st) {
 
 void draw_graph(std::string net_name, Q_list *&q) {
     ofstream fp;
-    int i = 0;
 
     std::string net = net_name + ".assciiesrg";
     fp.open(net.c_str(), ofstream::out);
@@ -3451,7 +3450,7 @@ int Q_list::Compute_Peak_withCache() {
 int print_state_ctmc(Marking *s, char **st) {
     FILE *fd;
     int pos;
-    char  *mark = "states.mark";
+    const char *mark = "states.mark";
     fd = fopen(mark, "w+");
     if (!fd) {
         cerr << "Error opening output stream" << endl;
@@ -3686,8 +3685,6 @@ ostream &operator<<(ostream &out, pair < class Q_list_el *, Direct_Type> pr) {
 
 void write_block(ofstream &fp, Q_list *&q) {
     Q_list_el *block = q->get_block();
-    double denom;
-    double gen_denom;
     fp << q->get_num_elem() << endl;
     while (block != NULL) {
         Marking *m = block->get_list_pmark();

@@ -53,7 +53,6 @@ void readComponent(ifstream &in, map<std::string, class component> &CompAtt, map
             std::string idclass = buffer.substr(1, buffer.find(" ") - 1);
             if ((buffer2.substr(0, 1) == "u") || (buffer2.substr(0, 1) == "o")) {
                 color[idclass] = idclass;
-                buffer2.substr(2, buffer2.find(",") - 2);
                 buffer2.erase(0, 2);
                 do {
                     color[buffer2.substr(0, buffer2.find(","))] = idclass;

@@ -12,7 +12,7 @@
 #ifndef _GRAFO_H
 #define _GRAFO_H
 
-#include <ext/hash_map>
+#include <unordered_map>
 #include <list>
 #include <vector>
 #include <climits>
@@ -106,24 +106,6 @@
 
 
 
-#ifndef __LOCAL_BINARY_FUNCTION_DEFINED__
-#define __LOCAL_BINARY_FUNCTION_DEFINED__
-// Local replacement for std::binary_function (removed in C++17)
-template <class Arg1, class Arg2, class Result>
-struct local_binary_function {
-    typedef Arg1 first_argument_type;
-    typedef Arg2 second_argument_type;
-    typedef Result result_type;
-};
-
-// Local replacement for std::unary_function (removed in C++17)
-template <class Arg, class Result>
-struct local_unary_function {
-    typedef Arg argument_type;
-    typedef Result result_type;
-};
-#endif
-
 namespace asd {
 
 
@@ -185,13 +167,13 @@ public:
 
 
 
-class hash_v: local_unary_function<vertice *, long> {
-public: long operator()(vertice *x) const {
-        return (long)x;
+class hash_v {
+public: size_t operator()(const vertice *x) const {
+        return (size_t)x;
     }
 
-public: long operator()(arco *x) const {
-        return (long)x;
+public: size_t operator()(const arco *x) const {
+        return (size_t)x;
     }
 };
 
@@ -202,10 +184,10 @@ Contenitore associativo per vertici.
 */
 template<class T>
 class vertice_array
-    : public __gnu_cxx::hash_map< vertice *, T, hash_v > {
+    : public std::unordered_map< vertice *, T, hash_v > {
 public:
     vertice_array()
-        : __gnu_cxx::hash_map< vertice *, T, hash_v >()
+        : std::unordered_map< vertice *, T, hash_v >()
     {}
 
     ~vertice_array()
@@ -219,10 +201,10 @@ Contenitore associativo per archi.
 */
 template<class T>
 class arco_array
-    : public __gnu_cxx::hash_map< arco *, T, hash_v > {
+    : public std::unordered_map< arco *, T, hash_v > {
 public:
     arco_array()
-        : __gnu_cxx::hash_map< arco *, T, hash_v >()
+        : std::unordered_map< arco *, T, hash_v >()
     {}
 
     ~arco_array()

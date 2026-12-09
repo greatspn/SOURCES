@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include <stdlib.h>
 #include "../../../INCLUDE/const.h"
 #include "../../../INCLUDE/SCONSSPOT.h"
@@ -84,10 +85,11 @@ inline
 static guint
 cache_key(gconstpointer value) {
     Ckey *ca = (Ckey *)  value;
-    guint key = 0, pt1 = (guint)ca->p1 , pt2 = (guint)ca->p2 ;
+    uintptr_t pt1 = (uintptr_t)ca->p1, pt2 = (uintptr_t)ca->p2;
+    guint key = 0;
 
     pt2  = (pt2 >> 3) * 2654435761U ;
-    key  = pt1 ^ pt2;
+    key  = (guint)(pt1 ^ pt2);
 
     return  key;
 }

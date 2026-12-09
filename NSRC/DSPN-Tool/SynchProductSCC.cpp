@@ -399,7 +399,7 @@ bool ExtendSynchProduct(const RG2 &rg, const DTA &zdta, SynchProd &MxZ,
     // Add the initial states to MxZ that are internal locations
     if (pInitSZs != nullptr) {
         // Initial states are specified directly.
-        for (const pair<sz_tuple_t, double> &szp : *pInitSZs) {
+        for (const pair<const sz_tuple_t, double> &szp : *pInitSZs) {
             if (!intLocs[szp.first.z] || szp.second <= 0.0)
                 continue;
 

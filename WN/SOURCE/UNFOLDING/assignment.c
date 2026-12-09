@@ -84,9 +84,10 @@ status next_assignment(AssignmentPTR gamma) {
 
         i = 0;
         while ((i < NUM(gamma)) &&
-                (INDEX((ELEMENTS(gamma)[i])) == LAST_ELEMENT_INDEX((VAR((ELEMENTS(gamma)[i++])))->class)));
+                (INDEX((ELEMENTS(gamma)[i])) == LAST_ELEMENT_INDEX((VAR((ELEMENTS(gamma)[i])))->class)))
+            i++;
 
-        INDEX((ELEMENTS(gamma)[--i])) += 1;
+        INDEX((ELEMENTS(gamma)[i])) += 1;
         j = 0;
         while (j < i)
             INDEX((ELEMENTS(gamma)[j++])) = 0;

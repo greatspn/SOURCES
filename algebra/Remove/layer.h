@@ -2,7 +2,7 @@
 
 #	define WHOLE_NET_LAYER_MASK	1
 #	define LAYERS_PER_ELEMENT (sizeof(LayerListElement) << 3)
-#	define CARRYMASK_IN	(1<<(LAYERS_PER_ELEMENT - 1))
+#	define CARRYMASK_IN	(((LayerListElement)1)<<(LAYERS_PER_ELEMENT - 1))
 #	define CARRYMASK_OUT	((Layer)1)
 #	define LayerCopy(d,s) 		memcpy(d,s,sizeof(LayerListElement)*layerListElements)
 

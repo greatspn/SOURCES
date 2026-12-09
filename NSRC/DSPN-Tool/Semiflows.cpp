@@ -624,13 +624,10 @@ inline bool flow_matrix_t::row_t::linear_comb_nnD(const row_t& row1, int mult1,
 inline void flow_matrix_t::row_t::canonicalize() {
     // The gcd of its non-zero elements must be 1
     int gcdAD = gcd_nnz_DA();
-    size_t num_neg_nnz_D = 0;
     assert(gcdAD >= 1);
     if (gcdAD != 1) {
         for (size_t id=0; id<D.nonzeros(); id++) {
             D.set_nnz_value(id, D.ith_nonzero(id).value / gcdAD);
-            if (D.ith_nonzero(id).value < 0)
-                num_neg_nnz_D++;
         }
         for (size_t ia=0; ia<A.nonzeros(); ia++)
             A.set_nnz_value(ia, A.ith_nonzero(ia).value / gcdAD);

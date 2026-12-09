@@ -803,7 +803,7 @@ using namespace numerical;
 // };
 
 
-// #define ThrowProgramExceptionAt(file, line) \
+// #define ThrowProgramExceptionAt(file, line)
 // 	throw program_exception("Internal application error: file " file ":" #line)
 
 // #define InternalError(F,L) ThrowProgramExceptionAt(F,L)
@@ -2140,10 +2140,10 @@ void Experiment2(const char *arg) {
     // // sz = 20
     // // shift1 = 18:
     // //
-    // // /-----shift1-----\
+    // // /-----shift1-----/
     // //                   ************** ******
     // // 01234567890123456789012345678901 23456789012345678901234567890123
-    // // \--------elems[h1ind]----------/ \--------elems[h2ind]----------/
+    // // /--------elems[h1ind]----------/ /--------elems[h2ind]----------/
     // //
     // //
     // // shift1 = 3:

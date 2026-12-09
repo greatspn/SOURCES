@@ -1113,6 +1113,7 @@ const char* metric_name(VariableOrderMetric m) {
 
         case NO_METRIC:
         case NUM_METRICS:
+        default:
             throw rgmedd_exception();
     }
 }
