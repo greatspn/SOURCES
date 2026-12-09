@@ -47,7 +47,7 @@ public:
     inline std_alloc() : cnt(0), bytesCnt(0) { }
     virtual ~std_alloc() {
         if (cnt != 0 || bytesCnt != 0)
-            throw bad_alloc();
+            std::terminate();
     }
     virtual uint8_t *allocate(size_t sz) {
         cnt++; bytesCnt += sz;

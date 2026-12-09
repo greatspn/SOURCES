@@ -13,6 +13,7 @@
 #include "global.h"
 
 /* aggiunti da Liliana Ferro */
+#include <stdint.h>
 #include <string.h>
 #include "layer.h"
 /*****************************/
@@ -166,7 +167,7 @@ struct net_object *netobj;
                     if (*cp == '@') {
                         int             ii;
                         sscanf(cp + 1, "%d", &ii);
-                        place->lisp = (struct lisp_object *) ii;
+                        place->lisp = (struct lisp_object *)(intptr_t) ii;
                     }
                     else {
                         place->color = (char *) emalloc(strlen(cp) + 1);
@@ -188,7 +189,7 @@ struct net_object *netobj;
                 place->m0 = 0;
                 place->tokens = 0;
                 place->mpar = NULL;
-                place->cmark = (struct lisp_object *)(-10000 - mark);
+                place->cmark = (struct lisp_object *)(intptr_t)(-10000 - mark);
             }
             else {
                 place->m0 = -1;
@@ -344,7 +345,7 @@ struct net_object *netobj;
                         if (*cp == '@') {
                             int ii;
                             sscanf(cp + 1, "%d", &ii);
-                            trans->lisp = (struct lisp_object *) ii;
+                            trans->lisp = (struct lisp_object *)(intptr_t) ii;
                         }
                         else {
                             trans->color = (char *) emalloc(strlen(cp) + 1);
@@ -528,23 +529,23 @@ struct net_object *netobj;
             lisp = (struct lisp_object *) emalloc(LISPOBJ_SIZE);
             for (last_place = netobj->places; last_place != NULL;
                     last_place = last_place->next)
-                if ((int)(last_place->cmark) == nl) {
+                if ((intptr_t)(last_place->cmark) == nl) {
                     last_place->cmark = lisp;
                 }
             for (last_place = netobj->places; last_place != NULL;
                     last_place = last_place->next)
-                if ((int)(last_place->lisp) == nl) {
+                if ((intptr_t)(last_place->lisp) == nl) {
                     last_place->lisp = lisp;
                 }
             for (last_trans = netobj->trans; last_trans != NULL;
                     last_trans = last_trans->next)
-                if ((int)(last_trans->lisp) == nl) {
+                if ((intptr_t)(last_trans->lisp) == nl) {
                     last_trans->lisp = lisp;
                 }
             for (group = netobj->groups; group != NULL; group = group->next)
                 for (last_trans = group->trans; last_trans != NULL;
                         last_trans = last_trans->next)
-                    if ((int)(last_trans->lisp) == nl) {
+                    if ((intptr_t)(last_trans->lisp) == nl) {
                         last_trans->lisp = lisp;
                     }
 //         for (last_arc = netobj->arcs; last_arc != NULL;
@@ -695,7 +696,7 @@ int             noar;
                 if (*cp1 == '@') {
                     int             ii;
                     sscanf(cp1 + 1, "%d", &ii);
-                    arc_pr->lisp = (struct lisp_object *) ii;
+                    arc_pr->lisp = (struct lisp_object *)(intptr_t) ii;
                 }
                 else {
                     arc_pr->color = emalloc((unsigned)(strlen(cp1) + 1));

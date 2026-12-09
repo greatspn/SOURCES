@@ -19,7 +19,7 @@ extern void set_ref(TYPE_P** PM,TYPE_P NbElPM );
 extern PART_MAT_P FindDisjParts3( PART_MAT_P PMS, TYPE NbElPMs);
 static struct Token_Domains TD; 
 extern char*   Ptr_Cur;
-extern int     Lim_Pos;
+extern const char* Lim_Pos;
 int trans;
 /**********************************************/
 
@@ -458,7 +458,7 @@ int guard_parser(FILE* f){
    }
  
    Ptr_Cur[i]='\0';
-   Lim_Pos=(int)Ptr_Cur+strlen(Ptr_Cur);   
+   Lim_Pos=Ptr_Cur+strlen(Ptr_Cur);   
 
    
    i=yyparse();

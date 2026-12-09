@@ -26,7 +26,7 @@ class Grafo_ListeAdiacenza;
 
 class liste_adiacenza {
 public:
-    __gnu_cxx::hash_map< vertice *, std::list< adiacente >, hash_v > m;
+    std::unordered_map< vertice *, std::list< adiacente >, hash_v > m;
 
 public:
     liste_adiacenza() {};
@@ -36,8 +36,8 @@ public:
     void eliminaVertice(vertice *v) {
         m.erase(m.find(v));
 
-        __gnu_cxx::hash_map< vertice *, std::list< adiacente >, hash_v >::iterator v_it = m.begin();
-        __gnu_cxx::hash_map< vertice *, std::list< adiacente >, hash_v >::iterator v_end = m.end();
+        std::unordered_map< vertice *, std::list< adiacente >, hash_v >::iterator v_it = m.begin();
+        std::unordered_map< vertice *, std::list< adiacente >, hash_v >::iterator v_end = m.end();
         std::list< adiacente >::iterator adj_it, adj_end, temp_it;
         for (; v_it != v_end; ++v_it) {
             adj_it = v_it->second.begin();
@@ -72,8 +72,8 @@ public:
     unsigned contaOccorrenze(vertice *v) const {
         unsigned g(0);
 
-        __gnu_cxx::hash_map< vertice *, std::list< adiacente >, hash_v >::const_iterator v_it = m.begin();
-        __gnu_cxx::hash_map< vertice *, std::list< adiacente >, hash_v >::const_iterator v_end = m.end();
+        std::unordered_map< vertice *, std::list< adiacente >, hash_v >::const_iterator v_it = m.begin();
+        std::unordered_map< vertice *, std::list< adiacente >, hash_v >::const_iterator v_end = m.end();
         std::list< adiacente >::const_iterator adj_it, adj_end;
         for (; v_it != v_end; ++v_it) {
             adj_it = v_it->second.begin();

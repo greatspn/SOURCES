@@ -10,7 +10,7 @@ extern int mon_yyinput(char* tamp,int taille_max_tamp);
 #define  min(a,b)((a <= b) ? a : b)
 
 extern char* Ptr_Cur;
-extern int Lim_Pos;
+extern const char* Lim_Pos;
 
 //int mon_yyinput(char* tamp,int taille_max_tamp)
 //{ 

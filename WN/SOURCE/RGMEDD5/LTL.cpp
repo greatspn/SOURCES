@@ -555,7 +555,7 @@ RSxBA_init_states(Context& ctx, BuchiAutomaton& ba) {
     for (ba_edge_t& edge : ba.edges) {
         if(edge.is_initial) { // edge:  0 --(s)--> dst 
             // Move all Sat(s) states in the dst location, and add them to Z0
-            #warning We may want to always intersect RS when generating Z0
+            // NOTE: We always intersect RS when generating Z0
             dd_edge sat_s = edge.state_formula->getMDD(ctx);
             // sat_s = ctx.SELECT_REAL(sat_s);
             sat_s = MDD_INTERSECT(sat_s, ctx.RS);

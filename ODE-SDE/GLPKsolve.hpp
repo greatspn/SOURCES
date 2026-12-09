@@ -617,9 +617,6 @@ namespace FBGLPK {
 						  glp_set_obj_coef(lp, col, 0.0);
 					}
 
-					// Per contare quante colonne penalizziamo
-					int countObjCol = 0;
-
 					// Stampo per debug la dimensione delle map
 					/*std::cout << "    [DEBUG] GeneAssocReactionsSplitted.size() = " 
 						        << GeneAssocReactionsSplitted.size() << std::endl;
@@ -632,7 +629,6 @@ namespace FBGLPK {
 						      for (int c = 1; c <= numCols; c++) {
 						          if (c != biomassIndex) {
 						              glp_set_obj_coef(lp, c, 1.0);
-						              countObjCol++;
 						          }
 						      }
 						      break;
@@ -643,7 +639,6 @@ namespace FBGLPK {
 						          unsigned int col = kv.second;
 						          if ((int)col != biomassIndex) {
 						              glp_set_obj_coef(lp, col, 1.0);
-						              countObjCol++;
 						          }
 						      }
 						      break;
@@ -654,7 +649,6 @@ namespace FBGLPK {
 						          unsigned int col = kv.second;
 						          if((int)col != biomassIndex){
 						            glp_set_obj_coef(lp, col, 1.0);
-						          	countObjCol++;
 						          }
 						      }
 						      break;
@@ -664,7 +658,6 @@ namespace FBGLPK {
 						      for (int c = 1; c <= numCols; c++) {
 						          if (c != biomassIndex) {
 						              glp_set_obj_coef(lp, c, 1.0);
-						              countObjCol++;
 						          }
 						      }
 						      break;
@@ -677,13 +670,13 @@ namespace FBGLPK {
 					glp_set_obj_dir(lp, GLP_MIN);
 				//	std::cout << "    [DEBUG] Obiettivo impostato a MINIMIZE" << std::endl;
 					
-					int numCols2 = glp_get_num_cols(lp);
+					/*int numCols2 = glp_get_num_cols(lp);
 					//double pfbaObjective = glp_get_obj_val(lp);
 					double sumFluxes = 0.0;
 					for (int col = 1; col <= numCols2; ++col) {
 							double fluxVal = glp_get_col_prim(lp, col);
 							sumFluxes += fluxVal;
-					}
+					}*/
 					//std::cout << "[DEBUG pFBA] objective_value = " << pfbaObjective
 					//					<< ", sum(|fluxes|) = " << sumFluxes << std::endl;
 

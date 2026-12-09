@@ -1,6 +1,6 @@
 %{
 
-int_val;
+int int_val;
 extern int yylex();
 
 #define EQUAL_TO 1

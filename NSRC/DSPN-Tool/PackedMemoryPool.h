@@ -72,9 +72,14 @@ public:
     //-------------------------------------------------------------------------
     // Forward iterator of a stored sequence of T into the suffix_table
     //-------------------------------------------------------------------------
-    class const_seq_iterator : public std::iterator<forward_iterator_tag, T> {
+    class const_seq_iterator {
     public:
-        typedef const_seq_iterator  cst_iter;
+        typedef std::forward_iterator_tag iterator_category;
+        typedef T                         value_type;
+        typedef ptrdiff_t                 difference_type;
+        typedef T*                        pointer;
+        typedef T&                        reference;
+        typedef const_seq_iterator        cst_iter;
         inline const_seq_iterator() : pst(nullptr), i(END_SET) {}
         inline const_seq_iterator(const suffix_table<T, I, H> *_pst, index_type _i)
             : pst(_pst), i(_i) { }
@@ -284,9 +289,14 @@ public:
     typedef ptrdiff_t							difference_type;
     typedef Alloc								allocator_type;
 
-    class iterator : public std::iterator<random_access_iterator_tag, T> {
+    class iterator {
     public:
-        typedef iterator  iter;
+        typedef std::random_access_iterator_tag iterator_category;
+        typedef T                               value_type;
+        typedef ptrdiff_t                       difference_type;
+        typedef T*                              pointer;
+        typedef T&                              reference;
+        typedef iterator                        iter;
         inline iterator() : k(0), p(nullptr) { }
         inline iterator(size_t _k, sgm_vector *_p) : k(_k), p(_p) { }
         inline iterator(const iter &i) : k(i.k), p(i.p) { }
@@ -323,9 +333,14 @@ public:
         sgm_vector 	*p;
     };
 
-    class const_iterator : public std::iterator<random_access_iterator_tag, const T> {
+    class const_iterator {
     public:
-        typedef const_iterator  iter;
+        typedef std::random_access_iterator_tag iterator_category;
+        typedef T                               value_type;
+        typedef ptrdiff_t                       difference_type;
+        typedef const T*                        pointer;
+        typedef const T&                        reference;
+        typedef const_iterator                  iter;
         inline const_iterator() : k(0), p(nullptr) { }
         inline const_iterator(size_t _k, sgm_vector const *_p) : k(_k), p(_p) { }
         inline const_iterator(const const_iterator &i) : k(i.k), p(i.p) { }

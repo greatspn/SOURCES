@@ -568,7 +568,7 @@ bool LinearSolve(VectorIn &x, const Matrix &A, const VectorB &b, const VectorD &
             x(rows[n]) = 1.0 / rows.count();
     }
 
-    double max_err, x_norm;
+    double max_err = 0.0, x_norm = 0.0;
     VectorIn auxVec;
     vector<size_t> strtU;
     const size_t minIters = 2;

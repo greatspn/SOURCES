@@ -205,7 +205,6 @@ load_sym_rep(FILE *fd, int pos,
              unsigned long   *mark_pos,
              unsigned long *length,
              unsigned long *d_ptr) {
-    int i, ps = 0;
 
 
     fseek(fd, fpos, SEEK_SET);
@@ -235,7 +234,7 @@ load_event(FILE *fd,
            TYPE_P *** PM,
            TYPE_P   *NB_PM) {
 
-    int i, cl, sc, k, ps = 0;
+    int cl, sc, k;
 
     (*PM)    = (TYPE_P **) calloc(ncl, sizeof(TYPE_P *));
     (*NB_PM) = (TYPE_P) calloc(ncl, sizeof(TYPE));
@@ -277,7 +276,6 @@ load_tmp_symb_marking(FILE *fsr,
                       int k,
                       int cnz) {
 
-    unsigned long sr;
     unsigned long llength;
     unsigned long ld_ptr;
     unsigned long mark_pos;
@@ -316,7 +314,6 @@ get_refined_markings(FILE *fsr,
     unsigned long sr;
     unsigned long llength;
     unsigned long ld_ptr;
-    unsigned long mark_pos;
 
     TYPE_P **PM = NULL;
     TYPE_P NB_PM = NULL;
@@ -359,11 +356,7 @@ get_ref_with_compare(FILE *off_sr,
 
     if (nd->cur) return;
 
-    int i, j, k, tr, ord = 0;
-    unsigned long sr;
-    unsigned long llength;
-    unsigned long ld_ptr;
-    unsigned long mark_pos;
+    int k;
 
 
     /********* load partion of the symbolic marking s **********/
@@ -458,7 +451,7 @@ compute_arc_probs(FILE *off_sr,
                   pDtmcN nds,
                   pDtmcN ndd) {
 
-    int tr, marking_pri, j, i;
+    int tr, j, i;
     Result_p current_transition;
     Result_p next_transition;
     Event_p ev_p, nev_p, copy_of_ev_p;
@@ -606,7 +599,7 @@ compare_prob(pDtmcN nd, int i, int s) {
 int
 pre_condition_grouping_in(pDtmcN nd) {
 
-    int i, k, s, t, gr = -1;
+    int i, s, gr = -1;
 
     for (i = 0; i < nd->nbcur; i++) {
         int found = 0;
@@ -643,6 +636,7 @@ get_index_from_group(pDtmcN nd, int gr) {
     for (i = 0; i < nd->nbcur; i++)
         if (nd->cur[i].gr == gr)
             return i;
+    return -1;
 }
 
 
@@ -652,7 +646,7 @@ grouping_and_store(FILE *fsr, FILE *fev, pDtmcN nd) {
     pDtmcN head = NULL;
 
     int gr = pre_condition_grouping_in(nd);
-    int nbgr; int i;
+    int nbgr;
 
     unsigned long llength;
     unsigned long ld_ptr;
@@ -887,7 +881,7 @@ Update_out_nodes(FILE *fsr,
 void
 treat_loop(pDtmcN split, int nbidx, pDtmcN *idx) {
 
-    int i, k, sr = idx[0]->sr;
+    int i, k;
 
     for (k = 0; k < nbidx ; k++) {
         pDtmcN nd = idx[k];
@@ -924,7 +918,6 @@ ref_algorithm(FILE *fsr,
 
     pDtmcN li = Inc_List;
     pDtmcN split;
-    pDtmcN loop;
     int i;
     pDtmcN *idx;
     int nbidx;
@@ -990,13 +983,11 @@ ref_algorithm(FILE *fsr,
             free(mtx_el[sr]);
             mtx_el[sr] = NULL;
 
-            int ord = 0;
             while (hd) {
                 pDtmcN   nxt = hd->nxt_list;
                 mtx_el[sr] = (pDtmcN *) realloc(mtx_el[sr],
                                                 (nb_mtx_el[sr] + 1) * sizeof(pDtmcN));
                 mtx_el[sr][nb_mtx_el[sr]] = hd;
-                ord += hd->ord;
                 nb_mtx_el[sr]++;
                 hd->nxt_list = NULL;
                 hd = nxt;
@@ -1015,13 +1006,11 @@ ref_algorithm(FILE *fsr,
             hd = hd->nxt_list;
             mtx_el[sr][s]->nxt_list = NULL;
 
-            int ord = 0;
             while (hd) {
                 pDtmcN  nxt = hd->nxt_list;
                 mtx_el[sr] = (pDtmcN *) realloc(mtx_el[sr],
                                                 (nb_mtx_el[sr] + 1) * sizeof(pDtmcN));
                 mtx_el[sr][nb_mtx_el[sr]] = hd;
-                ord += hd->ord;
                 nb_mtx_el[sr]++;
                 hd->nxt_list = NULL;
                 hd = nxt;
@@ -1161,7 +1150,7 @@ main(int argc, char **argv) {
                       mtx_el, nb_mtx_el);
     NUMBER_OF_MARKINGS = nb_sm;
     nb_sm = nb_sm - 1;
-    pDtmcN hd = ref_algorithm(off_sr, off_ev, headinc, head);
+    (void)ref_algorithm(off_sr, off_ev, headinc, head);
     time(&new_time);
 
     int i, not_touched = 0;

@@ -1091,12 +1091,12 @@ void INIT_GLOBAL_VARS() {
     MERGING_MAPPE    = MAP_MERGING_ALLOCATION();
     DECOMP_MAPPE     = MAP_DECOMPOSING_ALLOCATION();
 // STORED_CARD      = CREATE_STORE_CARD_STRUCTURE();
-    STORED_CARD      = (int **) malloc(ncl * sizeof(int **));
+    STORED_CARD      = (int ***) malloc(ncl * sizeof(int **));
     int i, j;
     for (i = 0 ; i < ncl ; i++) {
-        STORED_CARD[i] = (int *)  malloc(MAX_CARD * sizeof(int *));
+        STORED_CARD[i] = (int **) malloc(MAX_CARD * sizeof(int *));
         for (j = 0; j < MAX_CARD ; j++)
-            STORED_CARD[i][j] = (int)malloc(MAX_CARD * sizeof(int));
+            STORED_CARD[i][j] = (int *) malloc(MAX_CARD * sizeof(int));
     }
 
 #ifndef LIBSPOT

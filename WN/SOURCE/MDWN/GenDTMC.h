@@ -71,7 +71,7 @@ public:
     //!sets the marking
     void set_mark(const std::string &mark) {this->mark = mark;};
     //!sets the place position
-    void set_prob(const std::string &mark) {this->prob = prob;};
+    void set_prob(const std::string &mark) {this->prob = mark;};
     //@}
 };
 
@@ -97,7 +97,7 @@ public:
     //!sets the marking
     void set_mark(const std::string &mark) {this->mark = mark;};
     //!sets the place position
-    void set_prob(const double &mark) {this->prob = prob;};
+    void set_prob(const double &mark) {this->prob = mark;};
     friend bool operator<(class State st1, class State st2) {return st1.prob < st2.prob;};
     //@}
 };

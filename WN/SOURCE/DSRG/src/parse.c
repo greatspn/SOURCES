@@ -342,7 +342,7 @@ finalize_session() {
 void
 print_arcs(FILE *fd, pDtmcA pt) {
 
-    fprintf(fd, "%d %d %d %d %d %d %g %d %d %d %d %d \n",
+    fprintf(fd, "%d %lu %d %lu %d %d %g %d %lu %d %lu %d \n",
             pt->sr->sr,
             pt->sr->fsrpos,
             pt->sr->st,
@@ -364,7 +364,6 @@ store_dtmc(char     *net_name,
     unsigned long sr;
     unsigned long llength;
     unsigned long ld_ptr;
-    unsigned long mark_pos;
     TYPE_P      **PM = NULL;
     TYPE_P        NB_PM = NULL;
 
@@ -423,9 +422,9 @@ store_dtmc(char     *net_name,
             nb_va, nb_dead);
     fclose(stat);
 
-    char *cm1 = (char *)calloc(MAXSTRING, sizeof(char));
+    char *cm1 = (char *)calloc(MAXSTRING + 32, sizeof(char));
     compose_name(net, net_name, "off_ev");
-    sprintf(cm1, "/bin/mv -f %s %s", tmp, net);
+    snprintf(cm1, MAXSTRING + 32, "/bin/mv -f %s %s", tmp, net);
     system(cm1);
     free(cm1);
 }
@@ -454,7 +453,7 @@ print_dtmc(char     *net_name,
                                        off_ev ,
                                        mtx_el[i][j]);
 
-            fprintf(dsrga, "S%d [fontsize=7, label=\"S%d\[%d\]:%s \"];\n",
+            fprintf(dsrga, "S%d [fontsize=7, label=\"S%d[%d]:%s \"];\n",
                     mtx_el[i][j]->st, mtx_el[i][j]->st, i, st);
             free(st);
         }
@@ -501,16 +500,15 @@ parse_binding(char *string,
 
     char *tok;
     char *delim = " ";
-    int i;
 
     tok = strtok(string , delim);
     sscanf(tok, "%d", sr_source);
     tok = strtok(NULL , delim);
-    sscanf(tok, "%d", ofsr);
+    sscanf(tok, "%lu", ofsr);
     tok = strtok(NULL , delim);
     sscanf(tok, "%d", source);
     tok = strtok(NULL , delim);
-    sscanf(tok, "%d", ofst);
+    sscanf(tok, "%lu", ofst);
     tok = strtok(NULL , delim);
     sscanf(tok, "%d", sord);
     tok = strtok(NULL , delim);
@@ -522,11 +520,11 @@ parse_binding(char *string,
         tok = strtok(NULL, delim);
         sscanf(tok, "%d", sr_dest);
         tok = strtok(NULL, delim);
-        sscanf(tok, "%d", ofsrd);
+        sscanf(tok, "%lu", ofsrd);
         tok = strtok(NULL , delim);
         sscanf(tok, "%d", dest);
         tok = strtok(NULL, delim);
-        sscanf(tok, "%d", ofstd);
+        sscanf(tok, "%lu", ofstd);
         tok = strtok(NULL , delim);
         sscanf(tok, "%d", dord);
     }

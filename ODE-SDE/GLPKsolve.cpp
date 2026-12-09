@@ -859,8 +859,6 @@ void LPprob::setColumnBounds(std::ifstream& in, general::Parser& parser, const c
 		  std::vector<int> mapRev(sizeCol, -1);
 
 		  int newIndexCount = 0; // contatore per le "nuove" colonne
-		  int forwardCount = 0;  // Contatore per reazioni forward
-		  int reverseCount = 0;  // Contatore per reazioni reverse
 
 		      // -------------------------------------------------------------------------
     //                  SPLITTING COLONNA PER COLONNA
@@ -885,7 +883,6 @@ void LPprob::setColumnBounds(std::ifstream& in, general::Parser& parser, const c
 
                 mapFwd[c] = newIndexCount;
                 newIndexCount++;
-                forwardCount++; 
             }
             // Reverse
             {
@@ -897,7 +894,6 @@ void LPprob::setColumnBounds(std::ifstream& in, general::Parser& parser, const c
 
                 mapRev[c] = newIndexCount;
                 newIndexCount++;
-                reverseCount++;
             }
         }
         // -----------------------------------------------------------
@@ -918,7 +914,6 @@ void LPprob::setColumnBounds(std::ifstream& in, general::Parser& parser, const c
 
                 mapRev[c] = newIndexCount;
                 newIndexCount++;
-                reverseCount++;
             }
             {
                 // Forward (morta)
@@ -931,7 +926,6 @@ void LPprob::setColumnBounds(std::ifstream& in, general::Parser& parser, const c
 
                 mapFwd[c] = newIndexCount;
                 newIndexCount++;
-                forwardCount++; 
             }
         }
         // -----------------------------------------------------------

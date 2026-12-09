@@ -187,7 +187,7 @@ char 	*name_pr;
     for ((*name_pr) = fgetc(nfp) , i = 1 ;
             (*name_pr) != BLANK &&
             (*name_pr) != '\n' &&
-            (*name_pr) != NULL &&
+            (*name_pr) != '\0' &&
             i++ <= TAG_SIZE ;
             (*(++name_pr)) = fgetc(nfp));
     (*name_pr) = EOLN;

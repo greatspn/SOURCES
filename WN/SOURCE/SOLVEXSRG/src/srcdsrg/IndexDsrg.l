@@ -10,11 +10,12 @@ int mon_yyinput_index(char* tamp,int taille_max_tamp);
 #define  min(a,b)((a <= b) ? a : b)
 
 extern char* Ptr_Cur_index;
-extern int Lim_Pos_index;
+extern const char* Lim_Pos_index;
 
 int mon_yyinput_index(char* tamp,int taille_max_tamp)
 { 
-  int n= min(taille_max_tamp, Lim_Pos_index-(int)Ptr_Cur_index);
+  long rem = Lim_Pos_index - Ptr_Cur_index;
+  int n= min(taille_max_tamp, (int)rem);
   if(n>0){
           memcpy(tamp,Ptr_Cur_index,n);
           Ptr_Cur_index +=n;

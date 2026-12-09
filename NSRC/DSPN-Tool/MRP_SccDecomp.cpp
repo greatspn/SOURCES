@@ -1977,7 +1977,7 @@ void ProcessComponentListGreedy(const MRP &mrp, const MRPStateKinds &stKinds,
                             hasPrevComplexEdge = false;
                         notInTheSameSubset = (std::get<TQE_STATE_SUBSET>(*nextSccIt) != topSubset);
                     }
-                    if (std::get<TQE_STATE_SUBSET>(*nextSccIt) != EXP_SUBSET) {
+                    if (!noOtherSCCInQueue && std::get<TQE_STATE_SUBSET>(*nextSccIt) != EXP_SUBSET) {
                         // Verify that complex edges came from the same ProcessedSCCs group
                         sccindex_t thisScc = std::get<TQE_SCC_INDEX>(*nextSccIt);
                         SCCEdgeSet_t::const_iterator nextIngoingSccIt, lastIngoingSccIt;
@@ -2095,7 +2095,7 @@ void ProcessComponentListGreedy_old(const MRP &mrp, const MRPStateKinds &stKinds
                             hasPrevComplexEdge = false;
                         notInTheSameSubset = (std::get<TQE_STATE_SUBSET>(*nextSccIt) != topSubset);
                     }
-                    if (std::get<TQE_STATE_SUBSET>(*nextSccIt) != EXP_SUBSET) {
+                    if (!noOtherSCCInQueue && std::get<TQE_STATE_SUBSET>(*nextSccIt) != EXP_SUBSET) {
                         // Verify that complex edges came from the same ProcessedSCCs group
                         sccindex_t thisScc = std::get<TQE_SCC_INDEX>(*nextSccIt);
                         SCCEdgeSet_t::const_iterator nextIngoingSccIt, lastIngoingSccIt;

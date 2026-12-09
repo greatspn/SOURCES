@@ -14,7 +14,7 @@
 
 static struct Token_Domains TD; 
 char*   Ptr_Cur_index=NULL;
-int     Lim_Pos_index=0;
+const char* Lim_Pos_index=NULL;
 static int     ind=0;
 /**********************************************/
 
@@ -331,7 +331,7 @@ int i=0;
      }
 
    Ptr_Cur_index[i]='\0';
-   Lim_Pos_index=(int)Ptr_Cur_index+strlen(Ptr_Cur_index);   
+   Lim_Pos_index=Ptr_Cur_index+strlen(Ptr_Cur_index);   
 
    if(i==0)
      {
